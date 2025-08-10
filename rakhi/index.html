@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rakshabandhan — Send a Beautiful Wish</title>
+  <style>
+    :root{
+      --bg1: #fff7f3;
+      --bg2: #fff0f6;
+      --accent: #ff6b81;
+      --accent-2: #ffb997;
+      --card: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 10px 30px rgba(14,18,25,0.12);
+      --radius: 18px;
+      --glass-border: rgba(255,255,255,0.5);
+      --text: #2b2b2b;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, #fff6f0 0%, transparent 10%),
+                  radial-gradient(900px 400px at 90% 90%, #fffaf7 0%, transparent 8%),
+                  linear-gradient(180deg,#fffaf8 0%, #fff5f3 50%, #fff8fb 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      color:var(--text);
+    }
+    .container{
+      width:min(980px, 96%);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+    .preview{
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+      border-radius: var(--radius);
+      padding:34px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      min-height:420px;
+    }
+    .rakh i{
+      display:block;
+      font-style:normal;
+      text-align:center;
+      margin-bottom:18px;
+      font-weight:700;
+      font-size:28px;
+      color:var(--accent);
+      letter-spacing:1px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+      border-radius:14px;
+      padding:22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      border:1px solid var(--glass-border);
+    }
+    .wish-title{
+      font-size:22px;
+      font-weight:700;
+      margin:0 0 8px 0;
+    }
+    .wish-text{
+      font-size:16px;
+      line-height:1.45;
+      color:#40373a;
+      margin-bottom:12px;
+    }
+    .from-line{
+      text-align:right;
+      font-weight:600;
+      color:#6b4b4b;
+    }
+    .petal{
+      position:absolute;
+      width:18px;height:18px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffdede 30%);
+      border-radius:60% 40% 60% 40% / 50% 60% 40% 50%;
+      transform: rotate(25deg);
+      opacity:0.9;
+      filter: drop-shadow(0 6px 8px rgba(255,107,129,0.12));
+      animation: float 8s linear infinite;
+    }
+    @keyframes float{
+      0%{transform: translateY(0) rotate(0) scale(1)}
+      50%{transform: translateY(-24px) rotate(15deg) scale(1.05)}
+      100%{transform: translateY(0) rotate(0) scale(1)}
+    }
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.7));
+      padding:26px;
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      border:1px solid var(--glass-border);
+    }
+    label{display:block;font-size:13px;margin-bottom:6px;color:#5b454f}
+    input[type="text"], textarea{
+      width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font-size:15px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,245,0.9));
+      outline:none;resize:vertical;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    input[type="text"]:focus, textarea:focus{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,107,129,0.06)}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(255,107,129,0.18);font-size:15px;
+    }
+    .small{font-size:13px;color:#6d5a5f}
+    .controls{display:flex;flex-direction:column;gap:12px}
+    .actions{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .preview-area{margin-top:18px}
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;}
+      .preview{order:2}
+      .panel{order:1}
+    }
+    canvas.confetti{position:absolute;inset:0;pointer-events:none}
+    .link-result{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;font-weight:600}
+    footer{margin-top:18px;font-size:12px;color:#7a6367}
+    .rakhi-wrap{display:flex;justify-content:center;margin-bottom:8px}
+    .rakhi-svg{width:120px;height:120px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="preview">
+      <div class="petal" style="left:12%;top:8%;animation-duration:9s;opacity:0.9"></div>
+      <div class="petal" style="left:80%;top:22%;width:22px;height:22px;animation-duration:7s;opacity:0.85"></div>
+      <div class="petal" style="left:44%;top:76%;width:20px;height:20px;animation-duration:10s;opacity:0.8"></div>
+
+      <div class="rakh card">
+        <div class="rakhi-wrap">
+          <!-- SVG omitted for brevity, same as original -->
+        </div>
+
+        <h2 class="wish-title" id="wishTitle">Happy Rakshabandhan</h2>
+        <p class="wish-text" id="wishText">Enter your name on the right — we'll craft a warm, personal Rakhi wish for your sibling. Use the custom message box to add a personal note.</p>
+        <p class="from-line" id="wishFrom">— From: Sampark</p>
+      </div>
+      <canvas class="confetti" id="confettiCanvas"></canvas>
+    </section>
+
+    <aside class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div>
+          <h3 style="margin:0;font-size:18px">Create your Rakshabandhan Wish</h3>
+          <div class="small">Aesthetic, responsive and shareable</div>
+        </div>
+        <div style="text-align:right">
+          <div class="chip">✨ Made for you</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div>
+          
+          
+        </div>
+
+        <div>
+          <label for="receiver">Sibling's name</label>
+          <input id="receiver" type="text" placeholder="Enter your name" maxlength="40" />
+        </div>
+
+        <div>
+          <label for="message">Personal message (optional)</label>
+          <textarea id="message" rows="4" placeholder="Write a short message to make it special (max 200 chars)"></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="makeBtn">Create Wish</button>
+          <button id="surpriseBtn" class="btn" style="background:linear-gradient(90deg,#6b7bff,#b09bff)">Surprise</button>
+        </div>
+
+        <div class="preview-area">
+          <label>Preview size</label>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" id="smallView" style="padding:8px 12px;background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)">Mobile</button>
+            <button class="btn" id="fullView" style="padding:8px 12px;background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)">Desktop</button>
+          </div>
+        </div>
+
+        <div class="link-result" id="linkResult" style="display:none">
+          <div class="chip" id="shareText">Wish ready</div>
+          <button class="btn" id="copyBtn" style="background:linear-gradient(90deg,#00c48c,#58f5d1);">Copy Text</button>
+        </div>
+
+        <footer>Tip: Use short heartfelt lines — they feel personal and memorable.</footer>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const receiver = document.getElementById('receiver');
+    const message = document.getElementById('message');
+    const makeBtn = document.getElementById('makeBtn');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const wishTitle = document.getElementById('wishTitle');
+    const wishText = document.getElementById('wishText');
+    const wishFrom = document.getElementById('wishFrom');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const linkResult = document.getElementById('linkResult');
+    const shareText = document.getElementById('shareText');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function resizeCanvas(){
+      confettiCanvas.width = confettiCanvas.clientWidth;
+      confettiCanvas.height = confettiCanvas.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Confetti {
+      constructor(canvas){
+        this.canvas = canvas; this.ctx = canvas.getContext('2d');
+        this.pieces = [];
+        this.running = false;
+      }
+      launch(count=40){
+        const w = this.canvas.width, h = this.canvas.height;
+        for(let i=0;i<count;i++){
+          this.pieces.push({x:Math.random()*w,y:Math.random()*-h/2, vx:(Math.random()-0.5)*2, vy:2+Math.random()*4, r:3+Math.random()*8, rot:Math.random()*360, vr:Math.random()*6-3, color: ['#ff8aa0','#ffd2c2','#fff1c6','#ffd7ea'][Math.floor(Math.random()*4)]});
+        }
+        if(!this.running){this.running=true; this.frame()}
+      }
+      frame(){
+        if(!this.running) return;
+        const ctx=this.ctx; const w=this.canvas.width, h=this.canvas.height;
+        ctx.clearRect(0,0,w,h);
+        for(let p of this.pieces){
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.05;
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);
+          ctx.restore();
+        }
+        this.pieces = this.pieces.filter(p=>p.y < h+50 && p.x > -50 && p.x < w+50);
+        if(this.pieces.length===0){this.running=false;return}
+        requestAnimationFrame(()=>this.frame());
+      }
+    }
+
+    const confetti = new Confetti(confettiCanvas);
+
+    function craftWish(){
+      const s = "Sampark"; // fixed sender
+      const r = receiver.value.trim() || 'Dear one';
+      const m = message.value.trim();
+
+      const title = `Happy Rakshabandhan, ${r}!`;
+      const base = `Dear ${r},\nWishing you a Rakshabandhan full of love, laughter and beautiful memories. May you always shine bright and be blessed.`;
+      const extra = m ? '\n\n' + m : '';
+
+      wishTitle.textContent = title;
+      wishText.textContent = base + extra;
+      wishFrom.textContent = `— From: ${s}`;
+
+      const share = `${title}\n\n${base}${m ? ('\n\n"' + m + '"') : ''}\n\n— ${s}`;
+      shareText.textContent = 'Preview ready — copy to share';
+      linkResult.style.display = 'flex';
+
+      confetti.launch(36);
+    }
+
+    makeBtn.addEventListener('click', craftWish);
+
+    const surprises = [
+      'You are my first friend and my forever protector. Happy Rakshabandhan!',
+      'Thank you for always standing by me. Sending you hugs and love today.',
+      'May your life be filled with success and joy — love you always!'
+    ];
+    surpriseBtn.addEventListener('click', ()=>{
+      if(!receiver.value.trim()) receiver.value = ['Aarav','Neha','Rahul','Sanya'][Math.floor(Math.random()*4)];
+      message.value = surprises[Math.floor(Math.random()*surprises.length)];
+      craftWish();
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      const text = `${wishTitle.textContent}\n\n${wishText.textContent}\n\n${wishFrom.textContent}`;
+      try{ await navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied!'; setTimeout(()=>copyBtn.textContent='Copy Text',1500)}catch(e){alert('Copy failed — select and copy manually.')}
+    });
+
+    document.getElementById('smallView').addEventListener('click', ()=>{
+      document.querySelector('.preview').style.transform = 'scale(0.82)';
+      document.querySelector('.preview').style.transition = 'transform .25s ease';
+    });
+    document.getElementById('fullView').addEventListener('click', ()=>{
+      document.querySelector('.preview').style.transform = 'scale(1)';
+    });
+
+    message.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && (e.ctrlKey||e.metaKey)) craftWish(); });
+
+    receiver.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); craftWish(); }});
+
+    (function init(){
+      const rnd = ['Happy Rakshabandhan!','Warm wishes on Rakhi','Love & laughter to you'][Math.floor(Math.random()*3)];
+      wishTitle.textContent = rnd;
+    })();
+  </script>
+</body>
+</html>
